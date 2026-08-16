@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OG Radar">
+  <meta name="description" content="Paper trading y registro de setups de memecoins.">
+  <title>OG Radar</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">PAPER TRADING</div>
+      <h1>OG <span>RADAR</span></h1>
+    </div>
+    <button id="installBtn" class="ghost hidden">Instalar</button>
+  </header>
+
+  <main>
+    <section id="dashboard" class="view active">
+      <div class="hero-card">
+        <div>
+          <div class="muted">PnL simulado</div>
+          <div id="totalPnl" class="hero-number">0.00 SOL</div>
+        </div>
+        <div class="hero-stats">
+          <div><span id="tradeCount">0</span><small>TRADES</small></div>
+          <div><span id="winRate">0%</span><small>WIN RATE</small></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Operaciones abiertas</h2>
+        <button class="primary small" data-action="new">+ Nueva</button>
+      </div>
+      <div id="openTrades" class="trade-list"></div>
+
+      <div class="section-head">
+        <h2>Últimas operaciones</h2>
+        <button class="text-btn" data-action="history">Ver todo</button>
+      </div>
+      <div id="recentTrades" class="trade-list"></div>
+    </section>
+
+    <section id="new" class="view">
+      <div class="page-head">
+        <button class="back" data-action="dashboard">‹</button>
+        <div>
+          <div class="eyebrow">NUEVO SETUP</div>
+          <h2>Registrar entrada</h2>
+        </div>
+      </div>
+
+      <form id="tradeForm" class="form-card">
+        <label>Main / narrativa
+          <input id="main" required placeholder="Ej. GTA">
+        </label>
+        <label>OG / token
+          <input id="og" required placeholder="Ej. GTA OG">
+        </label>
+        <label>Contract Address
+          <input id="ca" placeholder="Opcional">
+        </label>
+
+        <div class="grid-2">
+          <label>MC entrada ($)
+            <input id="mc" required type="number" min="0" step="any" inputmode="decimal" placeholder="8000">
+          </label>
+          <label>Liquidez ($)
+            <input id="liquidity" type="number" min="0" step="any" inputmode="decimal" placeholder="3000">
+          </label>
+          <label>Volumen ($)
+            <input id="volume" type="number" min="0" step="any" inputmode="decimal" placeholder="25000">
+          </label>
+          <label>Compradores / actividad
+            <input id="buyers" type="number" min="0" step="1" inputmode="numeric" placeholder="45">
+          </label>
+        </div>
+
+        <label>Entrada simulada (SOL)
+          <input id="entrySol" required type="number" min="0.000001" step="0.001" inputmode="decimal" value="0.03">
+        </label>
+
+        <label>Motivo de entrada
+          <textarea id="reason" rows="3" required placeholder="Main viral + OG auténtica + volumen creciendo..."></textarea>
+        </label>
+
+        <button class="primary full" type="submit">PAPER BUY →</button>
+      </form>
+    </section>
+
+    <section id="trade" class="view">
+      <div class="page-head">
+        <button class="back" data-action="dashboard">‹</button>
+        <div>
+          <div class="eyebrow">OPERACIÓN</div>
+          <h2 id="tradeTitle">—</h2>
+        </div>
+      </div>
+
+      <div id="tradeDetail" class="detail-card"></div>
+
+      <div class="live-form">
+        <label>MC actual ($)
+          <input id="currentMc" type="number" min="0" step="any" inputmode="decimal" placeholder="12000">
+        </label>
+        <button id="updateBtn" class="secondary full">Actualizar</button>
+      </div>
+
+      <button id="sellBtn" class="danger full">PAPER SELL</button>
+    </section>
+
+    <section id="history" class="view">
+      <div class="page-head">
+        <button class="back" data-action="dashboard">‹</button>
+        <div>
+          <div class="eyebrow">REGISTRO</div>
+          <h2>Historial</h2>
+        </div>
+      </div>
+      <div id="historyList" class="trade-list"></div>
+      <button id="exportBtn" class="secondary full">Exportar CSV</button>
+      <button id="clearBtn" class="danger-outline full">Borrar todos los datos</button>
+    </section>
+
+    <section id="stats" class="view">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">ANÁLISIS</div>
+          <h2>Estadísticas</h2>
+        </div>
+      </div>
+      <div id="statsGrid" class="stats-grid"></div>
+      <div class="insight-card">
+        <div class="eyebrow">REGLA</div>
+        <p>Registra la entrada antes de saber el resultado. Nada de hindsight. El mercado ya hace suficientes trampas sin que las hagamos nosotros.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-action="dashboard">⌂<span>Radar</span></button>
+    <button class="nav-item" data-action="new">＋<span>Entrada</span></button>
+    <button class="nav-item" data-action="history">☷<span>Historial</span></button>
+    <button class="nav-item" data-action="stats">◈<span>Stats</span></button>
+  </nav>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
